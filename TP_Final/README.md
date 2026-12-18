@@ -21,11 +21,12 @@ TP_Final/
 │   ├── modelo/modelo.joblib    # pipeline entrenado (preprocesamiento + modelo)
 │   ├── backend/
 │   │   ├── main.py             # API en FastAPI
-│   │   └── requirements.txt
+│   │   └── requirements.txt    # dependencias solo de la API (las usa Render)
 │   └── frontend/
 │       ├── index.html          # formulario
 │       ├── style.css
 │       └── app.js              # llama a la API con fetch y muestra el resultado
+├── requirements.txt            # dependencias de todo el TP (API + notebook)
 └── TPF_Amherdt_Araceli.pptx    # presentación del trabajo
 ```
 
@@ -109,7 +110,7 @@ python -m venv .venv
 # source .venv/bin/activate     # Linux / Mac
 
 # 2. Instalar dependencias
-pip install -r app/backend/requirements.txt
+pip install -r requirements.txt
 
 # 3. Levantar la API
 cd app/backend
@@ -120,7 +121,7 @@ La API queda en http://127.0.0.1:8000 y la documentación en http://127.0.0.1:80
 
 Para el frontend, servir la carpeta `app/frontend` en el puerto 5500 (por ejemplo con la extensión *Live Server* de VS Code, o con `python -m http.server 5500` desde esa carpeta) y abrir http://localhost:5500.
 
-Para volver a entrenar el modelo, abrir `notebook/entrenamiento.ipynb` con el mismo entorno (además hace falta `ipykernel` para correrla en Jupyter o VS Code) y ejecutar todas las celdas.
+Para volver a entrenar el modelo, abrir `notebook/entrenamiento.ipynb` con el mismo entorno (el `requirements.txt` ya incluye `ipykernel`, necesario para correrla en Jupyter o VS Code) y ejecutar todas las celdas.
 
 > El modelo se guardó con scikit-learn 1.9.1. Conviene usar esa misma versión (la de `requirements.txt`) para cargarlo sin advertencias ni errores.
 
